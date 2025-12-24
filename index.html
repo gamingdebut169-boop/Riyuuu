@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Riyaaa 🎉</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea);
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            animation: bgShift 10s infinite alternate;
+        }
+        @keyframes bgShift {
+            0% { background: linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea); }
+            50% { background: linear-gradient(45deg, #a8edea, #fed6e3, #ff9a9e); }
+            100% { background: linear-gradient(45deg, #fecfef, #a8edea, #fed6e3); }
+        }
+        .section {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        .section.active {
+            display: block;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 20%;
+            animation: bounce 2s infinite, glow 3s infinite alternate;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff6b9d; }
+            to { text-shadow: 0 0 20px #ff6b9d, 0 0 30px #ff6b9d; }
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2em;
+            animation: float 6s linear infinite, spin 4s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        nav {
+            margin-top: 50px;
+        }
+        button {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 30px;
+            background: #fff;
+            color: #ff6b9d;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        button:hover {
+            background: #ff6b9d;
+            color: #fff;
+            transform: scale(1.1) rotate(5deg);
+        }
+        .note {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            animation: fadeIn 2s, wiggle 1s infinite alternate;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes wiggle {
+            0% { transform: rotate(-1deg); }
+            100% { transform: rotate(1deg); }
+        }
+        .flowers {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+        }
+        .flower {
+            position: absolute;
+            font-size: 3em;
+            animation: bloom 3s ease-in-out infinite, grow 2s infinite alternate;
+        }
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+        @keyframes grow {
+            0% { font-size: 2em; }
+            100% { font-size: 4em; }
+        }
+        .gift {
+            display: inline-block;
+            margin: 20px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+            50% { box-shadow: 0 0 20px #ff6b9d; }
+            100% { box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        }
+        .gift:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            animation: popIn 0.5s;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: bounceIn 0.5s;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .wish {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            animation: slideIn 2s, rainbow 5s infinite;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes rainbow {
+            0% { border-color: #ff6b9d; }
+            25% { border-color: #a8edea; }
+            50% { border-color: #fed6e3; }
+            75% { border-color: #fecfef; }
+            100% { border-color: #ff6b9d; }
+        }
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: fall 5s linear infinite, colorChange 3s infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        @keyframes colorChange {
+            0% { background: #ff6b9d; }
+            33% { background: #a8edea; }
+            66% { background: #fed6e3; }
+            100% { background: #ff6b9d; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <div class="hearts">
+            <div class="heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+            <div class="heart" style="left: 20%; animation-delay: 1s;">💖</div>
+            <div class="heart" style="left: 30%; animation-delay: 2s;">💕</div>
+            <div class="heart" style="left: 40%; animation-delay: 3s;">❤️</div>
+            <div class="heart" style="left: 50%; animation-delay: 4s;">💖</div>
+            <div class="heart" style="left: 60%; animation-delay: 5s;">💕</div>
+            <div class="heart" style="left: 70%; animation-delay: 6s;">❤️</div>
+            <div class="heart" style="left: 80%; animation-delay: 7s;">💖</div>
+            <div class="heart" style="left: 90%; animation-delay: 8s;">💕</div>
+        </div>
+        <h1>Happy Birthday, Riyaaa! 🎉</h1>
+        <p>Welcome to your special day! Click below to explore.</p>
+        <nav>
+            <button onclick="showSection('about')">About You</button>
+            <button onclick="showSection('gifts')">Surprise Gifts</button>
+            <button onclick="showSection('wish')">Final Wish</button>
+        </nav>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="section">
+        <div class="note">
+            <h2>A Cute Note for You</h2>
+            <p>Hey Riyaaa, you're an awesome friend! Your smile lights up the room, and your laugh is contagious. On your birthday, I just want to say how much I appreciate our friendship. You're kind, funny, and always there for me. Wishing you a day filled with joy, cake, and all the good vibes. Happy Birthday! 🎂💕</p>
+        </div>
+        <div class="flowers">
+            <div class="flower" style="left: 10%; animation-delay: 0s;">🌸</div>
+            <div class="flower" style="left: 20%; animation-delay: 0.5s;">🌺</div>
+            <div class="flower" style="left: 30%; animation-delay: 1s;">🌻</div>
+            <div class="flower" style="left: 40%; animation-delay: 1.5s;">🌷</div>
+            <div class="flower" style="left: 50%; animation-delay: 2s;">🌹</div>
+            <div class="flower" style="left: 60%; animation-delay: 2.5s;">🌸</div>
+            <div class="flower" style="left: 70%; animation-delay: 3s;">🌺</div>
+            <div class="flower" style="left: 80%; animation-delay: 3.5s;">🌻</div>
+            <div class="flower" style="left: 90%; animation-delay: 4s;">🌷</div>
+        </div>
+        <button onclick="showSection('home')">Back Home</button>
+    </div>
+
+    <!-- Gifts Section -->
+    <div id="gifts" class="section">
+        <h1>Click for Surprise Gifts! 🎁</h1>
+        <div class="gift" onclick="openModal('gift1')">Gift 1</div>
+        <div class="gift" onclick="openModal('gift2')">Gift 2</div>
+        <div class="gift" onclick="openModal('gift3')">Gift 3</div>
+        <div class="gift" onclick="openModal('gift4')">Gift 4</div>
+
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <h2 id="gift-title"></h2>
+                <p id="gift-message"></p>
+                <button onclick="closeModal()">Close</button>
+            </div>
+        </div>
+
+        <button onclick="showSection('home')">Back Home</button>
+    </div>
+
+    <!-- Wish Section -->
+    <div id="wish" class="section">
+        <div class="confetti">
+            <div class="confetti-piece" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="confetti-piece" style="left: 20%; animation-delay: 0.5s; background: #a8edea;"></div>
+            <div class="confetti-piece" style="left: 30%; animation-delay: 1s;"></div>
+            <div class="confetti-piece" style="left: 40%; animation-delay: 1.5s; background: #fed6e3;"></div>
+            <div class="confetti-piece" style="left: 50%; animation-delay: 2s;"></div>
+            <div class="confetti-piece" style="left: 60%; animation-delay: 2.5s; background: #a8edea;"></div>
+            <div class="confetti-piece" style="left: 70%; animation-delay: 3s;"></div>
+            <div class="confetti-piece" style="left: 80%; animation-delay: 3.5s; background: #fed6e3;"></div>
+            <div class="confetti-piece" style="left: 90%; animation-delay: 4s;"></div>
+        </div>
+        <div class="wish">
+            <h1>Final Wish for You! 🎉</h1>
+            <p>Riyaaa, may your birthday be as amazing as you are! Here's to more adventures, laughs, and memories together. You're the best person anyone could ask for. Cheers to you! 🥂💖</p>
+        </div>
+        <button onclick="showSection('home')">Back to Start</button>
+    </div>
+
+    <script>
+        // Navigation function
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Gifts modal
+        const gifts = {
+            gift1: { title: "A Virtual Hug! 🤗", message: "Here's a big hug from your awesome friend ever . You're amazing!" },
+            gift2: { title: "Laugh", message: "i want to make you always smile and make you happy in this life." },
+            gift3: { title: "Sweet Compliment! 💕", message: "You're the sweetest person I know inside and out . Happy Birthday! and stay happy riyuuu! " },
+            gift4: { title: "Adventure Awaits! 🌍", message: "Let's plan an epic adventure soon. You're my adventure Riyuu! Hope our bond will get more stonger and more adventures" }
+        };
+
+        function openModal(gift) {
+            document.getElementById('gift-title').innerText = gifts[gift].title;
+            document.getElementById('gift-message').innerText = gifts[gift].message;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Add more dynamic hearts and confetti
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            document.querySelector('.hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 1000);
+
+        setInterval(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti-piece';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDelay = Math.random() * 5 + 's';
+            document.querySelector('.confetti').appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }, 500);
+    </script>
+</body>
+</html>
